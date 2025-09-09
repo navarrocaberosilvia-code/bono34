@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Felices 34 — Bono</title>
+  <style>
+    :root{
+      --bg:#061226; --card:#0b1624; --muted:#9aa7b6; --accent1:#38bdf8; --accent2:#a78bfa;
+      --radius:16px; --btn-radius:999px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial; background: radial-gradient(800px 400px at 10% 10%, rgba(167,139,250,.06), transparent), var(--bg); color:#e6eef8}
+    .wrap{max-width:900px; margin:28px auto; padding:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04); padding:22px; border-radius:var(--radius); box-shadow:0 10px 30px rgba(2,6,23,.6);}
+    .hidden{display:none}
+    .center{text-align:center}
+    h1{margin:0; font-size:30px}
+    p.lead{color:var(--muted); margin:8px 0 18px}
+
+    .controls{display:flex; gap:10px; justify-content:center; margin-top:18px}
+    .btn{border:0; padding:10px 16px; border-radius:var(--btn-radius); font-weight:600; cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,var(--accent1),var(--accent2)); color:#071226}
+    .btn-ghost{background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted)}
+
+    .steps{display:flex; gap:8px; justify-content:center; margin:16px 0}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12)}
+    .dot.active{background:linear-gradient(135deg,var(--accent1),var(--accent2))}
+
+    /* Video */
+    .video-wrap{position:relative;padding-top:56.25%; border-radius:12px; overflow:hidden; background:#071226}
+    .video-wrap iframe{position:absolute; top:0; left:0; width:100%; height:100%; border:0}
+
+    /* Cards grid */
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:12px}
+    .option{background:var(--card); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.03); cursor:pointer; transition:transform .12s ease, box-shadow .12s ease}
+    .option:hover{transform:translateY(-6px)}
+    .option.selected{outline:3px solid rgba(167,139,250,0.14)}
+    .option h3{margin:0 0 6px}
+    .option p{margin:0; color:var(--muted)}
+
+    .hobby-choices{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap}
+    .chip{padding:8px 10px; border-radius:999px; background:transparent; border:1px solid rgba(255,255,255,0.06); cursor:pointer}
+    .chip.selected{background:linear-gradient(135deg,var(--accent1),var(--accent2)); color:#071226; border-color:transparent}
+
+    .summary{margin-top:18px; color:var(--muted)}
+    footer{margin-top:18px; text-align:center; color:var(--muted); font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Steps indicator -->
+    <div class="steps" role="tablist" aria-hidden="true">
+      <div class="dot" data-step="0"></div>
+      <div class="dot" data-step="1"></div>
+      <div class="dot" data-step="2"></div>
+      <div class="dot" data-step="3"></div>
+    </div>
+
+    <!-- STEP 0: Portada -->
+    <section class="card" id="step-0" aria-labelledby="t0">
+      <div class="center">
+        <h1 id="t0">Felices 34 ✨</h1>
+        <p class="lead">Este año celebramos tu cumple cuando tú quieras, cómo tú quieras, yo me encargo.</p>
+        <div class="controls">
+          <button class="btn btn-primary" id="start">Empezar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1: Vídeo -->
+    <section class="card hidden" id="step-1" aria-labelledby="t1">
+      <div class="center">
+        <h2 id="t1">¿Tienes 4 minutos?</h2>
+        <p class="lead">Pulsa play cuando quieras.</p>
+        <div class="video-wrap">
+          <iframe id="videoFrame" src="https://drive.google.com/file/d/1uyaRb9b23ZajjNbE9m8o24XbJP0buqb1/preview" title="Vídeo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-ghost" id="backFromVideo">Atrás</button>
+          <button class="btn btn-primary" id="toOptions">Siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Opciones -->
+    <section class="card hidden" id="step-2" aria-labelledby="t2">
+      <div class="center">
+        <h2 id="t2">Elige cómo te apetece celebrarlo</h2>
+        <p class="lead">Toca la tarjeta para seleccionar. Puedes volver atrás si cambias de idea.</p>
+
+        <div class="grid" id="optionsGrid">
+          <div class="option" data-category="Aventura" tabindex="0">
+            <h3>¿Te apetece celebrar con un poco de aventura?</h3>
+            <p>Escapada y ruta por el sur a caballo 🏇</p>
+          </div>
+
+          <div class="option" data-category="Ciudad" tabindex="0">
+            <h3>¿Te apetece conocer la gran ciudad?</h3>
+            <p>Vuelos a Nueva York 🗽</p>
+          </div>
+
+          <div class="option" data-category="Hobbies" tabindex="0">
+            <h3>¿Te apetece celebrar abogando por los hobbies? Yo me apunto, ¿y tú?</h3>
+            <p>Elige una opción:</p>
+            <div class="hobby-choices" role="list">
+              <button class="chip" data-hobby="Esgrima">Bono 10 sesiones esgrima</button>
+              <button class="chip" data-hobby="Caballo">10 sesiones clase caballo</button>
+              <button class="chip" data-hobby="Pintura">Bono 10 sesiones pintura</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-ghost" id="backFromOptions">Atrás</button>
+          <button class="btn btn-primary" id="toConfirm">Siguiente</button>
+        </div>
+
+        <p class="summary" id="currentChoice" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- STEP 3: Confirmación -->
+    <section class="card hidden" id="step-3" aria-labelledby="t3">
+      <div class="center">
+        <h2 id="t3">✨ Tú eliges, yo me encargo ✨</h2>
+        <p class="lead">Cuando confirmes, preparo todo. Si quieres cambiar algo, puedes volver atrás.</p>
+
+        <div id="finalSummary" style="margin-top:12px; color:var(--muted)"></div>
+
+        <div class="controls">
+          <button class="btn btn-ghost" id="backFromConfirm">Atrás</button>
+          <a id="confirmBtn" class="btn btn-primary" href="https://tu-formulario.com" target="_blank" rel="noopener">Confirmar elección</a>
+        </div>
+
+        <p class="footer">Hecho con ❤️ — sin presión, cuando tú quieras.</p>
+      </div>
+    </section>
+
+    <footer>Si quieres que añada QR o versión imprimible, dímelo y la creo.</footer>
+  </div>
+
+  <script>
+    const steps = [document.getElementById('step-0'), document.getElementById('step-1'), document.getElementById('step-2'), document.getElementById('step-3')];
+    const dots  = Array.from(document.querySelectorAll('.dot'));
+    let current = 0;
+
+    function show(i){
+      current = i;
+      steps.forEach((s,idx)=> s.classList.toggle('hidden', idx!==i));
+      dots.forEach((d,idx)=> d.classList.toggle('active', idx<=i));
+      window.scrollTo({top:0, behavior:'smooth'});
+      updateSummary();
+    }
+
+    // Inicial
+    show(0);
+
+    // Links y botones
+    document.getElementById('start').addEventListener('click', ()=> show(1));
+    document.getElementById('backFromVideo').addEventListener('click', ()=> show(0));
+    document.getElementById('toOptions').addEventListener('click', ()=> show(2));
+    document.getElementById('backFromOptions').addEventListener('click', ()=> show(1));
+    document.getElementById('toConfirm').addEventListener('click', ()=> show(3));
+    document.getElementById('backFromConfirm').addEventListener('click', ()=> show(2));
+
+    // Estado de selección
+    let selection = { category: null, hobby: null };
+
+    function selectCategory(cat){
+      selection.category = cat;
+      document.querySelectorAll('.option').forEach(o=> o.classList.toggle('selected', o.getAttribute('data-category')===cat));
+      updateSummary();
+    }
+
+    document.querySelectorAll('.option').forEach(opt=>{
+      opt.addEventListener('click', ()=>{ selectCategory(opt.getAttribute('data-category')); });
+      opt.addEventListener('keydown', (e)=>{ if(e.key==='Enter') selectCategory(opt.getAttribute('data-category')); });
+    });
+
+    document.querySelectorAll('.chip').forEach(ch=>{
+      ch.addEventListener('click', ()=>{
+        selectCategory('Hobbies');
+        selection.hobby = ch.getAttribute('data-hobby');
+        document.querySelectorAll('.chip').forEach(c=> c.classList.toggle('selected', c===ch));
+        updateSummary();
+      });
+    });
+
+    function updateSummary(){
+      const el = document.getElementById('currentChoice');
+      if(!selection.category){ el.textContent = 'No has seleccionado nada aún.'; }
+      else if(selection.category==='Hobbies'){
+        el.textContent = 'Seleccionado: Hobbies' + (selection.hobby? ' — ' + selection.hobby : ' — (elige una actividad)');
+      } else if(selection.category==='Aventura'){
+        el.textContent = 'Seleccionado: Aventura — Escapada y ruta por el sur a caballo';
+      } else if(selection.category==='Ciudad'){
+        el.textContent = 'Seleccionado: Gran ciudad — Vuelos a Nueva York';
+      }
+
+      const f = document.getElementById('finalSummary');
+      if(!selection.category){ f.innerHTML = '<em style="color:var(--muted)">Todavía no has elegido nada.</em>'; }
+      else if(selection.category==='Hobbies'){
+        f.innerHTML = `<strong>Hobby:</strong> ${selection.hobby ? selection.hobby : '<em style="color:var(--muted)">(sin seleccionar)</em>'}`;
+      } else if(selection.category==='Aventura'){
+        f.innerHTML = '<strong>Aventura:</strong> Escapada y ruta por el sur a caballo';
+      } else if(selection.category==='Ciudad'){
+        f.innerHTML = '<strong>Ciudad:</strong> Vuelos a Nueva York';
+      }
+    }
+  </script>
+</body>
+</html>
